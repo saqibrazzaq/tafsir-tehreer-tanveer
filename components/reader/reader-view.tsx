@@ -32,7 +32,12 @@ export function ReaderView({ initialAyah }: ReaderViewProps) {
   const [currentAyah, setCurrentAyah] = useState<AyahData>(initialAyah);
   const [targetLang, setTargetLang] = useState<"urdu" | "english">("urdu");
   const [fontSize, setFontSize] = useState<number>(20);
+  const [collapsedPane, setCollapsedPane] = useState<"none" | "arabic" | "translation">("none");
   const [loading, setLoading] = useState<boolean>(false);
+
+  const toggleCollapsePane = (pane: "arabic" | "translation") => {
+    setCollapsedPane((prev) => (prev === pane ? "none" : pane));
+  };
 
   // Navigate to specific sura and aya
   const navigateTo = useCallback(
@@ -88,7 +93,7 @@ export function ReaderView({ initialAyah }: ReaderViewProps) {
     targetLang === "urdu" ? currentAyah.urduText : currentAyah.englishText;
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-background">
+    <div className="flex h-dvh flex-col overflow-hidden bg-background">
       {/* Top Navigation Bar */}
       <ReaderNav
         sura={currentAyah.sura}
@@ -104,8 +109,8 @@ export function ReaderView({ initialAyah }: ReaderViewProps) {
       />
 
       {/* Main Reader View */}
-      <main className="flex-1 flex flex-col overflow-hidden p-3 sm:p-4 lg:p-5 gap-3">
-        {/* Prominent Quran Ayah Card */}
+      <main className="flex-1 flex flex-col overflow-hidden p-2.5 sm:p-3 lg:p-4 gap-2.5 min-h-0">
+        {/* Compact Quran Ayah Card */}
         <QuranAyahCard
           sura={currentAyah.sura}
           aya={currentAyah.aya}
@@ -114,27 +119,42 @@ export function ReaderView({ initialAyah }: ReaderViewProps) {
           targetLang={targetLang}
         />
 
-        {/* Dual-Pane Tafsir & Translation */}
+        {/* Dual-Pane Tafsir & Translation (Collapsible Sidebars) */}
         {loading ? (
-          <div className="flex-1 grid grid-cols-1 gap-4 lg:grid-cols-2 min-h-0">
-            <Skeleton className="h-full w-full rounded-xl" />
-            <Skeleton className="h-full w-full rounded-xl" />
+          <div className="flex-1 flex flex-col lg:flex-row gap-3 min-h-0">
+            <Skeleton className="flex-1 h-full w-full rounded-xl" />
+            <Skeleton className="flex-1 h-full w-full rounded-xl" />
           </div>
         ) : (
-          <div className="flex-1 grid grid-cols-1 gap-4 lg:grid-cols-2 overflow-hidden min-h-0">
-            {/* Left Pane: Translation (Urdu or English) */}
-            <div className="h-full overflow-hidden order-2 lg:order-1">
+          <div className="flex-1 flex flex-col lg:flex-row gap-3 overflow-hidden min-h-0">
+            {/* Translation Pane (Urdu or English) */}
+            <div
+              className={`order-2 lg:order-1 overflow-hidden motion-safe:transition-[width,flex-grow] motion-safe:duration-200 ${
+                collapsedPane === "translation"
+                  ? "shrink-0 lg:w-12 lg:h-full"
+                  : "flex-1 min-h-0 min-w-0 lg:h-full"
+              }`}
+            >
               <TranslationPane
                 sura={currentAyah.sura}
                 aya={currentAyah.aya}
                 lang={targetLang}
                 translation={activeTranslation}
                 fontSize={fontSize}
+                collapsed={collapsedPane === "translation"}
+                canCollapse={collapsedPane !== "arabic"}
+                onToggleCollapse={() => toggleCollapsePane("translation")}
               />
             </div>
 
-            {/* Right Pane: Arabic Tafsir (Original) */}
-            <div className="h-full overflow-hidden order-1 lg:order-2">
+            {/* Arabic Tafsir Pane (Original) */}
+            <div
+              className={`order-1 lg:order-2 overflow-hidden motion-safe:transition-[width,flex-grow] motion-safe:duration-200 ${
+                collapsedPane === "arabic"
+                  ? "shrink-0 lg:w-12 lg:h-full"
+                  : "flex-1 min-h-0 min-w-0 lg:h-full"
+              }`}
+            >
               <ArabicPane
                 sura={currentAyah.sura}
                 aya={currentAyah.aya}
@@ -142,6 +162,9 @@ export function ReaderView({ initialAyah }: ReaderViewProps) {
                 arabicHtml={currentAyah.arabicText}
                 fontSize={fontSize}
                 targetLang={targetLang}
+                collapsed={collapsedPane === "arabic"}
+                canCollapse={collapsedPane !== "translation"}
+                onToggleCollapse={() => toggleCollapsePane("arabic")}
               />
             </div>
           </div>

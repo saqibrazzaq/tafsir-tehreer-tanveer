@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Check, BookOpen } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { getSurah } from "@/lib/quran-meta";
@@ -43,10 +43,10 @@ export function QuranAyahCard({
   return (
     <section
       aria-label="Quran Ayah"
-      className="relative mb-3.5 rounded-xl border border-primary/20 bg-linear-to-b from-card via-card/90 to-primary/5 p-4 sm:p-5 shadow-xs"
+      className="relative rounded-xl border border-primary/20 bg-linear-to-b from-card via-card/90 to-primary/5 px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-xs"
     >
       {/* Header with Badges and Copy */}
-      <div className="flex items-center justify-between border-b border-border/50 pb-2.5 mb-3.5">
+      <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-2">
         <div className="flex items-center gap-2">
           <Badge
             variant="default"
@@ -87,12 +87,15 @@ export function QuranAyahCard({
         </Button>
       </div>
 
-      {/* Beautiful Uthmanic Arabic Ayah Text */}
-      <div dir="rtl" className="text-center py-2 px-2 sm:px-6">
-        <p className="font-arabic text-xl sm:text-2xl md:text-3xl leading-loose sm:leading-loose text-foreground font-bold tracking-wide select-text">
+      {/* Compact Uthmanic Arabic Ayah Text */}
+      <div dir="rtl" className="text-center py-0.5 px-1 sm:px-4 max-h-[24dvh] overflow-y-auto overscroll-contain">
+        <p className="font-arabic text-lg sm:text-xl lg:text-2xl leading-[1.85] text-foreground font-bold tracking-wide select-text">
           {quranText}
-          <span className="inline-flex items-center justify-center mx-2 text-primary font-normal text-2xl select-none">
-            ۝<sub className="text-xs font-sans font-bold -ms-5.5 -mb-0.5 text-primary">{aya}</sub>
+          <span className="relative inline-flex items-center justify-center mx-1.5 text-primary font-normal text-xl select-none align-middle">
+            <span>۝</span>
+            <span className="absolute inset-0 flex items-center justify-center text-[10px] font-sans font-bold pt-0.5">
+              {aya}
+            </span>
           </span>
         </p>
       </div>

@@ -133,30 +133,34 @@ export function ReaderNav({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 shadow-xs">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
+      <div className="mx-auto flex w-full flex-wrap lg:flex-nowrap items-center justify-between gap-2 px-3 py-1.5 sm:px-4">
         {/* Brand & Title */}
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-            <BookOpen className="h-5 w-5" />
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shrink-0">
+            <BookOpen className="h-4 w-4" />
           </div>
-          <div>
-            <h1 className={`${isUrdu ? "font-urdu text-lg" : "font-sans font-semibold text-base"} leading-tight`}>
+          <div className="min-w-0">
+            <h1
+              className={`${
+                isUrdu ? "font-urdu text-base" : "font-sans font-semibold text-sm"
+              } leading-tight whitespace-nowrap`}
+            >
               {isUrdu ? "تفسیر التحریر والتنویر" : "Tafsir al-Tahrir wa al-Tanwir"}
             </h1>
-            <p className="text-xs text-muted-foreground">
+            <p className="hidden 2xl:block text-[11px] text-muted-foreground leading-tight whitespace-nowrap">
               {isUrdu ? "علامہ ابن عاشور • اردو ترجمہ" : "Imam Ibn Ashur • English Translation"}
             </p>
           </div>
         </div>
 
         {/* Clean shadcn Comboboxes with outer labels for Para, Surah, Ayah */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-1.5 xl:gap-2">
           {/* Para / Juz Combobox */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <label htmlFor="juz-combobox" className={`text-xs font-semibold text-muted-foreground shrink-0 ${isUrdu ? "font-urdu" : ""}`}>
               {isUrdu ? "پارہ:" : "Para:"}
             </label>
-            <div className="w-[140px] sm:w-[155px]">
+            <div className="w-[115px] lg:w-[110px] xl:w-[130px] 2xl:w-[155px]">
               <Combobox
                 items={juzOptions}
                 value={selectedJuzOption}
@@ -195,11 +199,11 @@ export function ReaderNav({
           </div>
 
           {/* Surah Combobox */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <label htmlFor="surah-combobox" className={`text-xs font-semibold text-muted-foreground shrink-0 ${isUrdu ? "font-urdu" : ""}`}>
               {isUrdu ? "سورۃ:" : "Surah:"}
             </label>
-            <div className="w-[170px] sm:w-[195px]">
+            <div className="w-[145px] lg:w-[145px] xl:w-[175px] 2xl:w-[195px]">
               <Combobox
                 items={surahOptions}
                 value={selectedSurahOption}
@@ -238,11 +242,11 @@ export function ReaderNav({
           </div>
 
           {/* Ayah Combobox */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <label htmlFor="ayah-combobox" className={`text-xs font-semibold text-muted-foreground shrink-0 ${isUrdu ? "font-urdu" : ""}`}>
               {isUrdu ? "آیت:" : "Ayah:"}
             </label>
-            <div className="w-[80px] sm:w-[90px]">
+            <div className="w-[68px] lg:w-[66px] xl:w-[76px] 2xl:w-[90px]">
               <Combobox
                 items={ayahOptions}
                 value={selectedAyahOption}
@@ -306,13 +310,13 @@ export function ReaderNav({
         </div>
 
         {/* Translation Language Switcher & Utilities */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0">
           {/* Segmented Language Switcher (Urdu / English) */}
           <div className="inline-flex rounded-lg border bg-muted/60 p-0.5">
             <button
               type="button"
               onClick={() => onLanguageChange("urdu")}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 isUrdu
                   ? "bg-background text-foreground shadow-sm font-urdu font-bold"
                   : "text-muted-foreground hover:text-foreground font-urdu"
@@ -323,7 +327,7 @@ export function ReaderNav({
             <button
               type="button"
               onClick={() => onLanguageChange("english")}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 !isUrdu
                   ? "bg-background text-foreground shadow-sm font-semibold"
                   : "text-muted-foreground hover:text-foreground"
@@ -342,6 +346,7 @@ export function ReaderNav({
               onClick={() => onFontSizeChange(-1)}
               disabled={fontSize <= 15}
               title={isUrdu ? "فونٹ سائز کم کریں" : "Decrease Font Size"}
+              aria-label={isUrdu ? "فونٹ سائز کم کریں" : "Decrease Font Size"}
             >
               <ZoomOut className="h-3.5 w-3.5" />
             </Button>
@@ -352,6 +357,7 @@ export function ReaderNav({
               onClick={() => onFontSizeChange(1)}
               disabled={fontSize >= 28}
               title={isUrdu ? "فونٹ سائز بڑا کریں" : "Increase Font Size"}
+              aria-label={isUrdu ? "فونٹ سائز بڑا کریں" : "Increase Font Size"}
             >
               <ZoomIn className="h-3.5 w-3.5" />
             </Button>
@@ -362,11 +368,12 @@ export function ReaderNav({
             <Button
               variant="outline"
               size="sm"
-              className="h-8 gap-1.5 px-2.5 text-xs cursor-pointer"
+              className="h-8 gap-1.5 px-2 xl:px-2.5 text-xs cursor-pointer"
               title={isUrdu ? "تعارف" : "About"}
+              aria-label={isUrdu ? "تعارف" : "About"}
             >
               <Info className="h-3.5 w-3.5" />
-              <span className={`hidden sm:inline ${isUrdu ? "font-urdu" : ""}`}>
+              <span className={`hidden xl:inline ${isUrdu ? "font-urdu" : ""}`}>
                 {isUrdu ? "تعارف" : "About"}
               </span>
             </Button>
